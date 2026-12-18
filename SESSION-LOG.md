@@ -349,3 +349,23 @@ Add **Edit** and **Delete** to the Capture Ideas PWA (it previously only browsed
 - **Isaac verified v1.1.0** on the mobile PWA, desktop (Live Server) and GitHub Pages — all good. Per the backlog-sync rule, flipped the `Ideas.md` row **`Built (Capture Ideas v1.0.0)` → `Built (Capture Ideas v1.1.0)`** and refreshed its scope to mention edit/delete.
 - **Version now displayed in-app** (Isaac's observation that it wasn't shown anywhere): a small muted **`v1.1.0`** sits next to the "Capture Ideas" title, driven by a single `APP_VERSION` constant (single source of truth). Display-only, so no app-version change beyond v1.1.0 — but it edits the shipped page, so **SW `CACHE_NAME` bumped `v1.1.0` → `v1.1.1`** so the installed PWA picks it up.
 - **To deploy:** commit + push `Ideas.html` and `sw.js` again (manual git, same as before), then close/reopen the iPhone PWA to pull the `v1.1.1` worker.
+
+---
+
+## Session 9 — 18 Dec 2026
+
+### Goal
+Publish the pending backlog update: the Middleware Delivery Portal (MDP) row moving to **Built**.
+
+### What changed
+- **`Ideas.md`:** MDP row (Work) flipped `In Progress` → **`Built (MDP v1.1.0)`**, and its scope rewritten to the as-built state (dependency-free Node + SQLite stack, SSO + user management, client-side PDF export, dashboards and flow analytics; original React/Prisma stack parked; follow-ups listed).
+- **Public-wording check** before pushing: a targeted denylist grep found nothing. Three phrases were softened to generic wording with Isaac's approval ("corporate SSO", "HTTPS reverse proxy", "credential rotation").
+- Committed `Ideas.md` alone as `288f8b0` "MDP: Built (v1.1.0)" and pushed to `IdeasBacklog` (`d994c1e..288f8b0`). Verified via the GitHub API that `main` is at `288f8b0`.
+
+### Notes
+- **Push hung** in both Kiro's shell and Isaac's terminal. Cause: a corporate proxy set in the global git config doesn't pass GitHub traffic. Workaround: bypass it per command: `git -c http.proxy= -c https.proxy= pull --rebase origin main`, then the same flags on `git push origin main`.
+- A permanent GitHub-only proxy override was offered but **not applied**. The global git config is unchanged.
+- The MDP app itself stays on its internal host. Only the backlog row went public.
+
+### Next session
+- Decide whether to apply the GitHub-only proxy override.
